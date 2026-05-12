@@ -61,7 +61,7 @@ http://localhost:8080/forage-eau
 
 ## 🗄️ Base de Données
 
-**Type**: H2 (en mémoire - aucune configuration requise!)  
+**Type**: MySQL 8  
 **Auto-création**: Oui (Hibernate crée les tables au démarrage)  
 **Données initiales**: Chargées automatiquement
 
@@ -107,8 +107,8 @@ Pour déployer sur Tomcat externe:
 ```properties
 server.port=8080
 server.servlet.context-path=/forage-eau
-spring.datasource.url=jdbc:h2:mem:forage_eau
-spring.jpa.hibernate.ddl-auto=create-drop
+spring.datasource.url=jdbc:mysql://localhost:3306/forage_eau?useSSL=false&serverTimezone=UTC&allowPublicKeyRetrieval=true
+spring.jpa.hibernate.ddl-auto=update
 spring.jpa.show-sql=true
 ```
 
@@ -118,7 +118,7 @@ spring.jpa.show-sql=true
 
 - **Framework**: Spring Boot 4.0.6
 - **ORM**: Hibernate 7.2.12
-- **Base de Données**: H2
+- **Base de Données**: MySQL 8
 - **Frontend**: JSP + Bootstrap 5
 - **Java**: 17
 ```

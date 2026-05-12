@@ -52,9 +52,9 @@ INSERT INTO demande (reference, lieu, id_client, id_commune) VALUES ('REF-004', 
 
 -- Historique des Statuts
 INSERT INTO statut_demande (date_changement, commentaire, id_demande, id_statut) VALUES (CURRENT_TIMESTAMP, 'Demande enregistrée', 1, 1);
-INSERT INTO statut_demande (date_changement, commentaire, id_demande, id_statut) VALUES (DATEADD(DAY, 2, CURRENT_TIMESTAMP), 'Évaluation en cours', 1, 2);
+INSERT INTO statut_demande (date_changement, commentaire, id_demande, id_statut) VALUES (DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 2 DAY), 'Évaluation en cours', 1, 2);
 INSERT INTO statut_demande (date_changement, commentaire, id_demande, id_statut) VALUES (CURRENT_TIMESTAMP, 'Demande reçue', 2, 1);
-INSERT INTO statut_demande (date_changement, commentaire, id_demande, id_statut) VALUES (DATEADD(DAY, 1, CURRENT_TIMESTAMP), 'Travaux débutent', 2, 2);
+INSERT INTO statut_demande (date_changement, commentaire, id_demande, id_statut) VALUES (DATE_ADD(CURRENT_TIMESTAMP, INTERVAL 1 DAY), 'Travaux débutent', 2, 2);
 INSERT INTO statut_demande (date_changement, commentaire, id_demande, id_statut) VALUES (CURRENT_TIMESTAMP, 'Demande initiale', 3, 1);
 INSERT INTO statut_demande (date_changement, commentaire, id_demande, id_statut) VALUES (CURRENT_TIMESTAMP, 'Demande initiale', 4, 1);
 
