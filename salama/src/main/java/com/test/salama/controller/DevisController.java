@@ -1,14 +1,25 @@
 package com.test.salama.controller;
 
-import com.test.salama.entity.*;
-import com.test.salama.service.*;
-import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.stereotype.Controller;
-import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
 import java.time.LocalDate;
 import java.util.List;
 import java.util.Optional;
+
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.test.salama.entity.DetailDevis;
+import com.test.salama.entity.Devis;
+import com.test.salama.service.ClientService;
+import com.test.salama.service.DemandeService;
+import com.test.salama.service.DetailDevisService;
+import com.test.salama.service.DevisService;
 
 @Controller
 @RequestMapping("/devis")
@@ -30,6 +41,13 @@ public class DevisController {
     @GetMapping
     public String listDevis(Model model) {
         List<Devis> devis = devisService.findAll();
+        
+        // Load details for each devis
+        for (Devis d : devis) {
+            List<DetailDevis> details = detailDevisService.findByDevisId(d.getId());
+            d.setDetails(details);
+        }
+        
         model.addAttribute("devis", devis);
         return "devis/list";
     }
@@ -73,8 +91,14 @@ public class DevisController {
     public String showDevis(@PathVariable Long id, Model model) {
         Optional<Devis> devis = devisService.findById(id);
         if (devis.isPresent()) {
+            List<DetailDevis> details = detailDevisService.findByDevisId(id);
+            java.math.BigDecimal total = details.stream()
+                .map(DetailDevis::getMontant)
+                .reduce(java.math.BigDecimal.ZERO, java.math.BigDecimal::add);
+            
             model.addAttribute("devis", devis.get());
-            model.addAttribute("details", detailDevisService.findByDevisId(id));
+            model.addAttribute("details", details);
+            model.addAttribute("totalAmount", total);
             return "devis/detail";
         }
         return "redirect:/devis";

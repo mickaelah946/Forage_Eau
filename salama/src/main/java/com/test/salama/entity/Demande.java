@@ -14,6 +14,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.OneToMany;
 import jakarta.persistence.Table;
+import jakarta.persistence.Transient;
 
 @Entity
 @Table(name = "demande")
@@ -44,6 +45,9 @@ public class Demande {
     @OneToMany(mappedBy = "demande", cascade = CascadeType.ALL, orphanRemoval = true)
     @JsonIgnore
     private List<Devis> devis;
+
+    @Transient
+    private Statut currentStatut;
 
     // Constructors
     public Demande() {}
@@ -110,5 +114,13 @@ public class Demande {
 
     public void setDevis(List<Devis> devis) {
         this.devis = devis;
+    }
+
+    public Statut getCurrentStatut() {
+        return currentStatut;
+    }
+
+    public void setCurrentStatut(Statut currentStatut) {
+        this.currentStatut = currentStatut;
     }
 }

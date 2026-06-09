@@ -1,13 +1,24 @@
 package com.test.salama.controller;
 
-import com.test.salama.entity.*;
-import com.test.salama.service.*;
+import java.util.List;
+import java.util.Optional;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
-import org.springframework.web.bind.annotation.*;
-import java.util.List;
-import java.util.Optional;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.ModelAttribute;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+
+import com.test.salama.entity.Demande;
+import com.test.salama.service.ClientService;
+import com.test.salama.service.CommuneService;
+import com.test.salama.service.DemandeService;
+import com.test.salama.service.RegionService;
+import com.test.salama.service.StatutService;
 
 @Controller
 @RequestMapping("/demandes")
@@ -28,13 +39,18 @@ public class DemandeController {
     @Autowired
     private RegionService regionService;
 
-    @Autowired
-    private DistrictService districtService;
-
     // List all demands
     @GetMapping
     public String listDemandes(Model model) {
         List<Demande> demandes = demandeService.getAllDemandes();
+        
+        // Load current status for each demand
+        for (Demande demande : demandes) {
+            demandeService.getCurrentStatus(demande.getId()).ifPresent(statutDemande -> {
+                demande.setCurrentStatut(statutDemande.getStatut());
+            });
+        }
+        
         model.addAttribute("demandes", demandes);
         return "demandes/list";
     }

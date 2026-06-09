@@ -1,0 +1,63 @@
+Forage d'eau 
+- Une personne demande Forage
+(District/région/fokotany)
+Formulaire (nom, date, référence(automatique), lieux, status(pour commencer demande envoyé))
+- Référence status 
+- Demande, ex: - devis (étude)
+               - devis (réalisation)
+- Demande cloturée (date/durée/détail)
+Formulaire création demande (nom, lieu, demande)
+- base.sql:
+    demande
+    status
+** table d'association (status_demande)(utile pour gardé l'historique de chaque demande /manytomany)
+Date: heure:minute
+Springmvc
+
+./gradlew bootRun
+
+Partie 1
+Front:(ok)
+- Login user
+- Formulaire de demande (enregistrer dans la table demande)
+    Session user
+- Affichage de la liste des demandes (en fonction du status)
+- Affichage liste status existant + formulaire d'ajout de status + modifier status
+
+Back:
+Model de chaque table (ok)
+CRUD pour tout les tables dans repository (ok)
+Faire matcher liste déroulante formulaire (ok)
+Faire marcher login (ok)
+faire marcher formulaire demande (ok)
+Affichage liste demande (ok)
+Associer demande + status (ok)
+Gestion status
+Reference automatique
+
+mvn clean package
+mvn spring-boot:run
+
+Partie 2
+Table:
+- devis(id, idDemande, type(étude/réalisation), date, détail)(ok)
+- devis_detail(id, idDevis, libelle, quantité, prix_unitaire)(ok)
+Front:
+- formulaire de devis aprés avoir sélectionné une demande (ok)
+    - il faut entrer les détails du devis dans une table javascript (pas enregistrer dans la base avant que je ne clique sur enregistrer et du coup il y à les options supprimer/modifier/ajouter ligne)
+- Affichage de la liste des devis (en fonction du type) (ok)
+- Affichage de la liste des détails de chaque devis (ok)
+Back:
+- Model de chaque table (ok)
+- CRUD pour tout les tables dans repository(ok)
+- faire marcher formulaire de devis (ok)
+- Affichage de la liste des devis (en fonction du type) (ok)
+- Affichage de la liste des détails de chaque devis
+- Associer devis + demande
+
+fonctionnalité encore à ameliorer:
+- update automatique pour différent devis
+- liste demande afficher nom commune + status actuelle
+- afficher table demande_statut
+
+Partie 3

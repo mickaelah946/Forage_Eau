@@ -130,7 +130,6 @@
                                     </tr>
                                 </thead>
                                 <tbody>
-                                    <c:set var="totalMontant" value="0" />
                                     <c:forEach var="detail" items="${details}">
                                         <tr>
                                             <td>${detail.designation}</td>
@@ -140,14 +139,13 @@
                                                 <strong>${detail.montant}</strong>
                                             </td>
                                         </tr>
-                                        <c:set var="totalMontant" value="${totalMontant + detail.montant}" />
                                     </c:forEach>
                                 </tbody>
                             </table>
                         </div>
 
                         <div class="total-row">
-                            Montant Total: <strong>${totalMontant} Ar</strong>
+                            Montant Total: <strong>${totalAmount} Ar</strong>
                         </div>
                     </c:when>
                     <c:otherwise>

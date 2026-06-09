@@ -63,8 +63,9 @@
                                         <th>Référence</th>
                                         <th>Date</th>
                                         <th>Client</th>
-                                        <th>Demande</th>
+                                        <th>Demande (Lieu)</th>
                                         <th>Détail</th>
+                                        <th>Montant Total</th>
                                         <th>Actions</th>
                                     </tr>
                                 </thead>
@@ -78,6 +79,13 @@
                                             <td>${d.client.nom}</td>
                                             <td>${d.demande.reference} - ${d.demande.lieu}</td>
                                             <td>${d.detail}</td>
+                                            <td>
+                                                <c:set var="total" value="0" />
+                                                <c:forEach var="detail" items="${d.details}">
+                                                    <c:set var="total" value="${total + detail.montant}" />
+                                                </c:forEach>
+                                                <strong>${total} Ar</strong>
+                                            </td>
                                             <td>
                                                 <div class="btn-group btn-group-action" role="group">
                                                     <a href="/forage-eau/devis/${d.id}" class="btn btn-info btn-sm">
